@@ -1,230 +1,246 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinAI Ram - All Links</title>
-<meta name="description" content="FinAI Ram - Trading signals, market analysis, NSE OI scanner.">
-<style>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinAI Ram - All Links</title>
+  <meta name="description" content="FinAI Ram - Trading signals, market analysis, NSE OI scanner.">
+  <style>
+  :root{
+  --green:#00d97e; --blue:#4a9eff; --gold:#f5a623;
+  --bg:#07070a; --card:rgba(255,255,255,0.045); --card-border:rgba(255,255,255,0.09);
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: #06060a; }
-body { min-height: 100vh; background: #06060a; color: #f0f0f0; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px 20px 60px; position: relative; overflow-x: hidden; }
-
-/* liquid color blobs behind the glass panels */
-body::before, body::after, .blob-gold { content: ''; position: fixed; border-radius: 50%; filter: blur(90px); z-index: -1; opacity: 0.32; pointer-events: none; }
-body::before { width: 480px; height: 480px; background: radial-gradient(circle, #00d97e, transparent 70%); top: -140px; left: -160px; }
-body::after { width: 520px; height: 520px; background: radial-gradient(circle, #4a9eff, transparent 70%); bottom: -180px; right: -180px; }
-.blob-gold { width: 380px; height: 380px; background: radial-gradient(circle, #f5a623, transparent 70%); top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.18; }
-
-/* shared liquid-glass surface */
-.glass { background: rgba(255,255,255,0.055); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.10); }
-
-.profile { text-align: center; margin-bottom: 32px; }
-.avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #00d97e, #4a9eff); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 14px; box-shadow: 0 0 30px rgba(0,217,126,0.3); }
-.name { font-size: 1.4rem; font-weight: 800; }
-.handle { color: #00d97e; font-size: 0.9rem; margin-top: 2px; }
-.tagline { color: #999; font-size: 0.85rem; margin-top: 8px; max-width: 280px; line-height: 1.5; }
-.live-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,217,126,0.12); backdrop-filter: blur(12px); border: 1px solid rgba(0,217,126,0.35); color: #00d97e; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 12px; }
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #00d97e; animation: pulse 1.5s infinite; }
+html{ scroll-behavior:smooth; }
+body {
+  min-height: 100vh; background: var(--bg); color: #f0f0f0;
+font-family: 'Segoe UI', system-ui, sans-serif;
+display: flex; flex-direction: column; align-items: center;
+padding: 40px 20px 60px; position: relative; overflow-x: hidden;
+}
+.bg-mesh{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.blob{ position:absolute; border-radius:50%; filter: blur(70px); opacity:.35; animation: drift 22s ease-in-out infinite; }
+.blob.b1{ width:420px; height:420px; background: radial-gradient(circle, var(--green), transparent 70%); top:-120px; left:-100px; animation-duration:26s; }
+.blob.b2{ width:380px; height:380px; background: radial-gradient(circle, var(--blue), transparent 70%); bottom:-140px; right:-90px; animation-duration:30s; animation-delay:-6s; }
+.blob.b3{ width:300px; height:300px; background: radial-gradient(circle, var(--gold), transparent 70%); top:40%; left:60%; animation-duration:34s; animation-delay:-12s; }
+@keyframes drift{
+  0%,100%{ transform: translate3d(0,0,0) scale(1); }
+33%{ transform: translate3d(30px,-40px,0) scale(1.08); }
+66%{ transform: translate3d(-25px,30px,0) scale(0.94); }
+}
+.grain{ position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.03; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{ position:relative; z-index:2; width:100%; display:flex; flex-direction:column; align-items:center; }
+@keyframes riseIn{ from{ opacity:0; transform: translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+.reveal{ animation: riseIn .6s cubic-bezier(.16,1,.3,1) both; }
+.profile { text-align: center; margin-bottom: 28px; }
+.avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+background: linear-gradient(135deg, var(--green), var(--blue));
+display: flex; align-items: center; justify-content: center; font-size: 2.6rem;
+margin: 0 auto 14px; position:relative;
+box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 40px rgba(0,217,126,0.35), 0 0 60px rgba(74,158,255,0.15);
+transform-style: preserve-3d; transition: transform .4s ease;
+}
+.avatar:hover{ transform: perspective(600px) rotateY(12deg) rotateX(-6deg) scale(1.04); }
+.name { font-size: 1.45rem; font-weight: 800; letter-spacing:-.02em; }
+.handle { color: var(--green); font-size: 0.9rem; margin-top: 2px; }
+.tagline { color: #9a9a9a; font-size: 0.85rem; margin-top: 8px; max-width: 300px; line-height: 1.6; }
+.live-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+background: rgba(0,217,126,0.1); border: 1px solid rgba(0,217,126,0.3); color: var(--green);
+padding: 5px 13px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 14px;
+backdrop-filter: blur(6px);
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.stats-row { display: flex; gap: 10px; width: 100%; max-width: 420px; margin: 4px 0 8px; }
+.mini-stat {
+  flex: 1; text-align: center; padding: 14px 10px; border-radius: 14px;
+background: var(--card); border: 1px solid var(--card-border);
+backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+transition: transform .25s ease, border-color .25s ease;
+  }
+  .mini-stat:hover{ transform: translateY(-3px); border-color: rgba(0,217,126,.35); }
+.mini-stat .n { font-size: 1.3rem; font-weight: 800; color: var(--green); }
+.mini-stat .l { font-size: 0.65rem; color: #777; margin-top: 3px; text-transform: uppercase; letter-spacing:.04em; }
 .links { width: 100%; max-width: 420px; }
-.section-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #666; font-weight: 600; margin: 20px 0 10px; }
-
-.link-card { display: flex; align-items: center; gap: 14px; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #f0f0f0; margin-bottom: 10px; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; position: relative; overflow: hidden; }
-.link-card:hover { transform: translateY(-2px) scale(1.01); border-color: rgba(255,255,255,0.28); box-shadow: 0 8px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.16); }
-.link-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 8px rgba(0,0,0,0.3); }
+.section-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.2px; color: #666; font-weight: 700; margin: 22px 2px 10px; }
+.link-card {
+  display: flex; align-items: center; gap: 14px;
+background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+padding: 15px 16px; text-decoration: none; color: #f0f0f0; margin-bottom: 10px;
+position: relative; overflow: hidden; backdrop-filter: blur(14px) saturate(140%);
+box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 16px rgba(0,0,0,.25);
+transform-style: preserve-3d; transform: perspective(700px);
+transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+will-change: transform;
+}
+.link-card::before{
+  content:""; position:absolute; inset:0; opacity:0; transition:opacity .25s ease;
+background: radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.08), transparent 60%);
+}
+.link-card:hover::before{ opacity:1; }
+.link-card:hover { border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 34px rgba(0,0,0,.4); }
+.link-icon {
+  width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+font-size: 1.3rem; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2);
+}
 .icon-telegram { background: linear-gradient(135deg, #2196F3, #1976D2); }
 .icon-youtube { background: linear-gradient(135deg, #FF0000, #CC0000); }
-.icon-instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-.icon-facebook { background: linear-gradient(135deg, #1877f2, #0d5dbf); }
-.icon-twitter { background: linear-gradient(135deg, #1a1a1a, #333); }
-.icon-threads { background: linear-gradient(135deg, #1a1a1a, #333); }
-.icon-scanner { background: linear-gradient(135deg, #00d97e, #00a86b); }
-.icon-premium { background: linear-gradient(135deg, #f5a623, #e8920a); }
-.link-text { flex: 1; }
-.link-title { font-size: 0.95rem; font-weight: 600; }
-.link-sub { font-size: 0.78rem; color: #888; margin-top: 1px; }
-.link-arrow { color: #666; font-size: 0.9rem; }
-.hot-badge { position: absolute; top: 8px; right: 10px; background: #00d97e; color: #000; font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; text-transform: uppercase; }
-.hot-badge.gold { background: #f5a623; }
-
-.stats-row { display: flex; gap: 10px; width: 100%; max-width: 420px; margin: 20px 0 8px; }
-.mini-stat { flex: 1; border-radius: 14px; padding: 12px; text-align: center; }
-.mini-stat .n { font-size: 1.3rem; font-weight: 800; color: #00d97e; }
-.mini-stat .l { font-size: 0.65rem; color: #777; margin-top: 2px; text-transform: uppercase; }
-.footer { margin-top: 40px; font-size: 0.72rem; color: #444; text-align: center; }
-
-/* Shop grid — product picks, wider + more columns than the link list so it scales to many items */
-.shop-section { width: 100%; max-width: 420px; margin-top: 4px; }
-
-.category-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
-.cat-chip { border-radius: 20px; padding: 8px 16px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2px; color: #bbb; cursor: pointer; transition: transform 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s; user-select: none; }
-.cat-chip:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.3); color: #fff; }
-.cat-chip.active { background: linear-gradient(135deg, rgba(0,217,126,0.38), rgba(0,217,126,0.14)); border-color: rgba(0,217,126,0.55); color: #00d97e; box-shadow: 0 0 20px rgba(0,217,126,0.25), inset 0 1px 0 rgba(255,255,255,0.22); }
-
-.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.product-card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; text-decoration: none; color: #f0f0f0; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; }
-.product-card:hover { transform: translateY(-3px) scale(1.015); border-color: rgba(255,255,255,0.28); box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16); }
-.product-img-wrap { width: 100%; aspect-ratio: 1 / 1; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.product-img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
-.product-body { padding: 10px 12px 12px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
-.product-category { font-size: 0.62rem; color: #777; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-.product-title { font-size: 0.82rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.15em; }
-.product-price { font-size: 0.95rem; font-weight: 800; color: #00d97e; margin-top: auto; padding-top: 4px; }
-
-.buy-btn { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 4px; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(245,166,35,0.9), rgba(232,146,10,0.95)); backdrop-filter: blur(10px); color: #000; font-weight: 700; font-size: 0.7rem; padding: 8px 10px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.3px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 10px rgba(245,166,35,0.25); }
-.buy-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.55) 45%, transparent 65%); transform: translateX(-130%); transition: transform 0.55s; }
-.product-card:hover .buy-btn::before { transform: translateX(130%); }
-
-.disclosure { font-size: 0.65rem; color: #555; margin-top: 10px; line-height: 1.5; }
-
-.empty-state { grid-column: 1 / -1; text-align: center; color: #666; font-size: 0.8rem; padding: 24px 0; }
-
-@media (min-width: 640px) {
-.shop-section { max-width: 700px; }
-.product-grid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (min-width: 920px) {
-.shop-section { max-width: 920px; }
-.product-grid { grid-template-columns: repeat(4, 1fr); }
-}
-</style>
-</head>
-<body>
-<div class="blob-gold"></div>
-<div class="profile">
-<div class="avatar">&#x1F4C8;</div>
-<div class="name">FinAI Ram</div>
-<div class="handle">@finaixram</div>
-<div class="tagline">Daily Nifty &amp; BankNifty signals. Free market briefs every morning.</div>
-<div class="live-badge"><div class="live-dot"></div>Signals Active - 9:20 AM daily</div>
-</div>
-<div class="stats-row">
-<div class="mini-stat glass"><div class="n">Free</div><div class="l">Daily Brief</div></div>
-<div class="mini-stat glass"><div class="n">Rs.999</div><div class="l">Premium/mo</div></div>
-<div class="mini-stat glass"><div class="n">9:20</div><div class="l">Signal Time</div></div>
-</div>
-<div class="links">
-<div class="section-label">&#x1F525; Join Now</div>
-<a class="link-card glass" href="https://razorpay.me/yourlink" target="_blank" style="border-color:rgba(245,166,35,0.35)">
-<div class="link-icon icon-premium">&#x1F48E;</div>
-<div class="link-text"><div class="link-title">Premium Signals - Rs.999/month</div><div class="link-sub">Entry, Stop Loss, Target - Daily at 9:20 AM</div></div>
-<div class="link-arrow">&#x203A;</div><div class="hot-badge gold">HOT</div>
-</a>
-<div class="section-label">&#x1F4AC; Social &amp; Community</div>
-<a class="link-card glass" href="https://t.me/finaixram_signals" target="_blank">
-<div class="link-icon icon-telegram">&#x2708;&#xFE0F;</div>
-<div class="link-text"><div class="link-title">Telegram - Free Channel</div><div class="link-sub">Daily market brief - 3 posts/day - Free forever</div></div>
-<div class="link-arrow">&#x203A;</div><div class="hot-badge">FREE</div>
-</a>
-<a class="link-card glass" href="https://youtube.com/@finaixram" target="_blank">
-<div class="link-icon icon-youtube">&#x25B6;</div>
-<div class="link-text"><div class="link-title">YouTube</div><div class="link-sub">Daily market analysis videos</div></div>
+  .icon-instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .icon-facebook { background: linear-gradient(135deg, #1877f2, #0d5dbf); }
+  .icon-twitter { background: linear-gradient(135deg, #1a1a1a, #333); }
+  .icon-threads { background: linear-gradient(135deg, #1a1a1a, #333); }
+  .icon-scanner { background: linear-gradient(135deg, var(--green), #00a86b); }
+  .icon-premium { background: linear-gradient(135deg, var(--gold), #e8920a); }
+  .link-text { flex: 1; }
+  .link-title { font-size: 0.95rem; font-weight: 650; }
+  .link-sub { font-size: 0.78rem; color: #888; margin-top: 1px; }
+  .link-arrow { color: #555; font-size: 0.9rem; transition: transform .2s ease; }
+  .link-card:hover .link-arrow{ transform: translateX(3px); color:#999; }
+  .hot-badge { position: absolute; top: 10px; right: 12px; background: var(--green); color: #000; font-size: 0.6rem; font-weight: 800; padding: 3px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing:.03em; }
+  .hot-badge.gold { background: var(--gold); box-shadow:0 0 16px rgba(245,166,35,.5); }
+  .picks-section{ width:100%; max-width:460px; margin-top:8px; }
+  .filter-row{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px; scrollbar-width:none; }
+  .filter-row::-webkit-scrollbar{ display:none; }
+  .filter-chip{
+  flex-shrink:0; padding:7px 15px; border-radius:20px; font-size:.78rem; font-weight:600; cursor:pointer;
+  background: var(--card); border:1px solid var(--card-border); color:#bbb; backdrop-filter: blur(10px);
+  transition: all .2s ease; user-select:none;
+  }
+  .filter-chip:hover{ border-color:rgba(255,255,255,.25); color:#fff; }
+  .filter-chip.active{ background: linear-gradient(135deg, var(--green), #00a86b); color:#001; border-color:transparent; box-shadow:0 4px 16px rgba(0,217,126,.35); }
+  .product-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .product-card{
+  background: var(--card); border:1px solid var(--card-border); border-radius:16px; overflow:hidden;
+  text-decoration:none; color:#f0f0f0; backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transform-style: preserve-3d; transform: perspective(700px);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .product-card:hover{ transform: perspective(700px) rotateX(3deg) rotateY(-3deg) translateY(-4px); border-color: rgba(0,217,126,.35); box-shadow: 0 16px 32px rgba(0,0,0,.4); }
+  .product-card img{ width:100%; height:120px; object-fit:contain; background:#fff; padding:10px; }
+  .product-info{ padding:10px 12px 12px; }
+  .product-title{ font-size:.72rem; color:#ccc; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.5em; }
+  .product-price{ font-size:.9rem; font-weight:800; color: var(--green); margin-top:6px; }
+  .footer { margin-top: 44px; font-size: 0.72rem; color: #444; text-align: center; position:relative; z-index:2; }
+  @media (max-width:380px){ .product-grid{ grid-template-columns:1fr 1fr; } }
+  </style>
+  </head>
+  <body>
+  <div class="bg-mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="grain"></div>
+  <div class="wrap">
+  <div class="profile reveal" style="animation-delay:.02s">
+  <div class="avatar">&#x1F4C8;</div>
+  <div class="name">FinAI Ram</div>
+  <div class="handle">@finaixram</div>
+  <div class="tagline">Daily Nifty &amp; BankNifty signals. Free market briefs every morning.</div>
+  <div class="live-badge"><div class="live-dot"></div>Signals Active - 9:20 AM daily</div>
+  </div>
+  <div class="stats-row reveal" style="animation-delay:.08s">
+  <div class="mini-stat"><div class="n">Free</div><div class="l">Daily Brief</div></div>
+  <div class="mini-stat"><div class="n">Rs.999</div><div class="l">Premium/mo</div></div>
+  <div class="mini-stat"><div class="n">9:20</div><div class="l">Signal Time</div></div>
+  </div>
+  <div class="links reveal" style="animation-delay:.14s">
+  <div class="section-label">&#x1F525; Join Now</div>
+  <a class="link-card tilt" href="https://razorpay.me/yourlink" target="_blank" style="border-color:rgba(245,166,35,0.3)">
+  <div class="link-icon icon-premium">&#x1F48E;</div>
+  <div class="link-text"><div class="link-title">Premium Signals - Rs.999/month</div><div class="link-sub">Entry, Stop Loss, Target - Daily at 9:20 AM</div></div>
+  <div class="link-arrow">&#x203A;</div><div class="hot-badge gold">HOT</div>
+  </a>
+  <div class="section-label">&#x1F4AC; Social &amp; Community</div>
+  <a class="link-card tilt" href="https://t.me/finaixram_signals" target="_blank">
+  <div class="link-icon icon-telegram">&#x2708;&#xFE0F;</div>
+  <div class="link-text"><div class="link-title">Telegram - Free Channel</div><div class="link-sub">Daily market brief - 3 posts/day - Free forever</div></div>
+  <div class="link-arrow">&#x203A;</div><div class="hot-badge">FREE</div>
+  </a>
+  <a class="link-card tilt" href="https://youtube.com/@finaixram" target="_blank">
+  <div class="link-icon icon-youtube">&#x25B6;</div>
+  <div class="link-text"><div class="link-title">YouTube</div><div class="link-sub">Daily market analysis videos</div></div>
+  <div class="link-arrow">&#x203A;</div>
+  </a>
+  <a class="link-card tilt" href="https://instagram.com/finaixram" target="_blank">
+  <div class="link-icon icon-instagram">&#x1F4F7;</div>
+  <div class="link-text"><div class="link-title">Instagram</div><div class="link-sub">Chart setups - Reels - Market stories</div></div>
+  <div class="link-arrow">&#x203A;</div>
+  </a>
+  <a class="link-card tilt" href="https://facebook.com/finaixram" target="_blank">
+  <div class="link-icon icon-facebook">f</div>
+  <div class="link-text"><div class="link-title">Facebook Page</div><div class="link-sub">Market updates - Community discussions</div></div>
 <div class="link-arrow">&#x203A;</div>
 </a>
-<a class="link-card glass" href="https://instagram.com/finaixram" target="_blank">
-<div class="link-icon icon-instagram">&#x1F4F7;</div>
-<div class="link-text"><div class="link-title">Instagram</div><div class="link-sub">Chart setups - Reels - Market stories</div></div>
-<div class="link-arrow">&#x203A;</div>
-</a>
-<a class="link-card glass" href="https://facebook.com/finaixram" target="_blank">
-<div class="link-icon icon-facebook">f</div>
-<div class="link-text"><div class="link-title">Facebook Page</div><div class="link-sub">Market updates - Community discussions</div></div>
-<div class="link-arrow">&#x203A;</div>
-</a>
-<a class="link-card glass" href="https://x.com/finaixram" target="_blank">
-<div class="link-icon icon-twitter">X</div>
-<div class="link-text"><div class="link-title">Twitter / X</div><div class="link-sub">Live tweets - 9:20 AM signal - Market commentary</div></div>
-<div class="link-arrow">&#x203A;</div>
-</a>
-<a class="link-card glass" href="https://threads.net/@finaixram" target="_blank">
-<div class="link-icon icon-threads">@</div>
-<div class="link-text"><div class="link-title">Threads</div><div class="link-sub">Market thoughts - Short analysis</div></div>
+<a class="link-card tilt" href="https://x.com/finaixram" target="_blank">
+  <div class="link-icon icon-twitter">X</div>
+  <div class="link-text"><div class="link-title">Twitter / X</div><div class="link-sub">Live tweets - 9:20 AM signal - Market commentary</div></div>
+  <div class="link-arrow">&#x203A;</div>
+  </a>
+  <a class="link-card tilt" href="https://threads.net/@finaixram" target="_blank">
+  <div class="link-icon icon-threads">@</div>
+  <div class="link-text"><div class="link-title">Threads</div><div class="link-sub">Market thoughts - Short analysis</div></div>
 <div class="link-arrow">&#x203A;</div>
 </a>
 <div class="section-label">&#x1F6E0;&#xFE0F; Free Tools</div>
-<a class="link-card glass" href="https://nse-oi-scanner.onrender.com" target="_blank">
-<div class="link-icon icon-scanner">&#x1F4CA;</div>
-<div class="link-text"><div class="link-title">NSE Live OI Scanner</div><div class="link-sub">Free - Nifty &amp; BankNifty PCR, Max Pain, OI levels</div></div>
-<div class="link-arrow">&#x203A;</div><div class="hot-badge">FREE</div>
-</a>
+<a class="link-card tilt" href="https://nse-oi-scanner.onrender.com" target="_blank">
+  <div class="link-icon icon-scanner">&#x1F4CA;</div>
+  <div class="link-text"><div class="link-title">NSE Live OI Scanner</div><div class="link-sub">Free - Nifty &amp; BankNifty PCR, Max Pain, OI levels</div></div>
+  <div class="link-arrow">&#x203A;</div><div class="hot-badge">FREE</div>
+  </a>
+  </div>
+  <div class="picks-section reveal" style="animation-delay:.2s">
+  <div class="section-label">&#x1F6CD;&#xFE0F; My Amazon Picks</div>
+  <div class="filter-row" id="filterRow"></div>
+  <div class="product-grid" id="productGrid"></div>
+  </div>
+  <div class="footer">Not SEBI registered. Educational only. Trade at your own risk.</div>
+  </div>
+  <script>
+  function attachTilt(el){
+el.addEventListener('mousemove', e=>{
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+const rx = (y-0.5) * -6, ry = (x-0.5) * 6;
+el.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+el.style.setProperty('--mx', (x*100)+'%'); el.style.setProperty('--my', (y*100)+'%');
+});
+el.addEventListener('mouseleave', ()=>{ el.style.transform = 'perspective(700px)'; });
+}
+document.querySelectorAll('.link-card').forEach(attachTilt);
+(function(){
+const grid = document.getElementById('productGrid');
+const filterRow = document.getElementById('filterRow');
+fetch('https://raw.githubusercontent.com/Finaixram/Amazon-affiliate-products/main/products.json')
+.then(r=>r.json())
+.then(products=>{
+const cats = ['All', ...new Set(products.map(p=>p.category))];
+filterRow.innerHTML = cats.map((c,i)=>`<div class="filter-chip${i===0?' active':''}" data-cat="${c}">${c}</div>`).join('');
+  function render(cat){
+    const list = cat==='All' ? products : products.filter(p=>p.category===cat);
+grid.innerHTML = list.map(p=>`
+  <a class="product-card tilt" href="${p.url}" target="_blank">
+  <img src="${p.image}" alt="${p.title}" loading="lazy">
+  <div class="product-info">
+  <div class="product-title">${p.title}</div>
+  <div class="product-price">&#8377;${p.price}</div>
 </div>
-
-<div class="shop-section">
-<div class="section-label">&#x1F6CD;&#xFE0F; My Amazon Picks</div>
-<div id="cat-filters" class="category-filters"></div>
-<div id="product-picks" class="product-grid"></div>
-<div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
-</div>
-
-<div class="footer">Not SEBI registered. Educational only. Trade at your own risk.</div>
-
-<!-- ponytail: no build step / framework -- vanilla fetch + template string, renders straight from products.json -->
-<script>
-(function () {
-var chipsEl = document.getElementById('cat-filters');
-var gridEl = document.getElementById('product-picks');
-var SOURCE = 'https://raw.githubusercontent.com/Finaixram/Amazon-affiliate-products/main/products.json';
-var allProducts = [];
-var activeCategory = 'All';
-
-fetch(SOURCE)
-.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-.then(function (products) {
-allProducts = products;
-renderChips();
-renderGrid();
+  </a>`).join('');
+  grid.querySelectorAll('.product-card').forEach(attachTilt);
+                                     }
+render('All');
+filterRow.querySelectorAll('.filter-chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+  filterRow.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+render(chip.dataset.cat);
+  });
+});
 })
-.catch(function (err) {
-console.error('My Amazon Picks: failed to load products.json', err);
-gridEl.innerHTML = '<div class="empty-state">Couldn\'t load picks right now.</div>';
-});
-
-function renderChips() {
-var cats = ['All'];
-allProducts.forEach(function (p) {
-if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category);
-});
-chipsEl.innerHTML = cats.map(function (c) {
-var active = c === activeCategory ? ' active' : '';
-return '<div class="cat-chip glass' + active + '" data-cat="' + escapeAttr(c) + '">' + escapeHtml(c) + '</div>';
-}).join('');
-Array.prototype.forEach.call(chipsEl.querySelectorAll('.cat-chip'), function (chip) {
-chip.addEventListener('click', function () {
-activeCategory = chip.getAttribute('data-cat');
-renderChips();
-renderGrid();
-});
-});
-}
-
-function renderGrid() {
-var filtered = activeCategory === 'All' ? allProducts : allProducts.filter(function (p) { return p.category === activeCategory; });
-if (!filtered.length) {
-gridEl.innerHTML = '<div class="empty-state">No picks in this category yet.</div>';
-return;
-}
-gridEl.innerHTML = filtered.map(function (p) {
-return '' +
-'<a class="product-card glass" href="' + escapeAttr(p.url) + '" target="_blank" rel="nofollow sponsored">' +
-'<div class="product-img-wrap"><img class="product-img" src="' + escapeAttr(p.image) + '" alt="' + escapeAttr(p.title) + '" loading="lazy"></div>' +
-'<div class="product-body">' +
-'<div class="product-category">' + escapeHtml(p.category || '') + '</div>' +
-'<div class="product-title">' + escapeHtml(p.title) + '</div>' +
-'<div class="product-price">Rs.' + escapeHtml(String(p.price)) + '</div>' +
-'<span class="buy-btn">Buy on Amazon &rsaquo;</span>' +
-'</div>' +
-'</a>';
-}).join('');
-}
-
-function escapeHtml(s) {
-return String(s).replace(/[&<>"']/g, function (c) {
-return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-});
-}
-function escapeAttr(s) { return escapeHtml(s); }
+.catch(()=>{});
 })();
 </script>
-</body>
-</html>
+  </body>
+  </html>
+  
