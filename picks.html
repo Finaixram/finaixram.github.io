@@ -5,62 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finaixram picks: everyday things worth buying</title>
 <meta name="description" content="Everyday Amazon picks from Finaixram: care, health, toys and home basics.">
+<meta name="theme-color" content="#060912">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-  /* Look from genjutsu's design search: trust blue + profit green on dark. Motion: GSAP + ScrollTrigger + Flip,
-     timings from the motion-design skill (cards 300 ms ease-out, 60 ms stagger, hover under 150 ms).
-     Products come live from Amazon-affiliate-products/products.json, so adding a product there still updates this page. */
-  :root { --bg:#0f172a; --muted:#101a34; --card:#15213f; --line:rgba(255,255,255,.08); --text:#f1f5f9;
-          --soft:#94a3b8; --blue:#3b82f6; --green:#10b981; --gold:#f4b740; }
+  /* Premium glass look (Ram, 2026-12-13): deep night background with slow colour light, frosted glass bar,
+     chips and cards, gold prices, glossy green buttons. Motion: GSAP + ScrollTrigger + Flip, timings from the
+     motion-design skill. Products come live from Amazon-affiliate-products/products.json. */
+  :root { --bg:#060912; --text:#f5f7fb; --soft:#a3adc2; --line:rgba(255,255,255,.12); --glass:rgba(255,255,255,.06);
+          --glass2:rgba(255,255,255,.10); --green:#10d39a; --green2:#0aa877; --gold:#f7c25a; --blue:#6aa8ff }
   * { box-sizing:border-box; margin:0 }
-  body { background:var(--bg); color:var(--text); font:16px/1.5 Inter, system-ui, sans-serif }
-  .top { max-width:1100px; margin:auto; padding:18px 24px 0 }
-  .top a { color:var(--soft); text-decoration:none; font-size:14px; font-weight:600 }
-  .top a:hover { color:var(--text) }
-  header { padding:40px 24px 40px; max-width:1100px; margin:auto }
-  .badge { display:inline-flex; gap:8px; align-items:center; color:var(--green); font-weight:600; font-size:14px }
-  .badge i { width:8px; height:8px; border-radius:50%; background:var(--green) }
-  h1 { font-size:clamp(36px,6vw,64px); line-height:1.05; font-weight:800; margin:14px 0 16px; max-width:14ch }
+  html { background:var(--bg) }
+  body { color:var(--text); font:16px/1.5 Inter, system-ui, sans-serif; min-height:100vh; overflow-x:clip; position:relative }
+  /* light behind the glass */
+  .aurora { position:fixed; inset:0; z-index:-1; overflow:hidden; background:radial-gradient(120% 80% at 50% -10%, #111a33 0%, var(--bg) 60%) }
+  .aurora i { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; will-change:transform }
+  .aurora i:nth-child(1) { width:520px; height:520px; left:-140px; top:-120px; background:#0f9f78 }
+  .aurora i:nth-child(2) { width:460px; height:460px; right:-160px; top:180px; background:#3b4fd8 }
+  .aurora i:nth-child(3) { width:380px; height:380px; left:30%; top:70%; background:#b7832a; opacity:.35 }
+  .aurora::after { content:""; position:absolute; inset:0; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") }
+  .glass { background:linear-gradient(160deg, var(--glass2), var(--glass)); border:1px solid var(--line);
+           -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+           box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(0,0,0,.35) }
+  /* top bar */
+  .bar { position:sticky; top:12px; z-index:5; max-width:1140px; margin:12px auto 0; padding:10px 14px 10px 18px;
+         border-radius:18px; display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px }
+  .brand b { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-size:15px; color:#062b1f;
+             background:linear-gradient(135deg, var(--green), var(--gold)) }
+  .bar a { color:var(--text); text-decoration:none; font-size:14px; font-weight:600; padding:8px 14px; border-radius:12px;
+           border:1px solid var(--line); background:rgba(255,255,255,.04); transition:background .15s }
+  .bar a:hover { background:rgba(255,255,255,.12) }
+  /* hero */
+  header { max-width:1140px; margin:auto; padding:64px 24px 28px; display:grid; gap:18px }
+  .badge { display:inline-flex; width:max-content; gap:8px; align-items:center; padding:6px 12px; border-radius:999px;
+           color:#c9ffe9; font-size:13px; font-weight:600 }
+  .badge i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green) }
+  h1 { font-size:clamp(38px,6.4vw,72px); line-height:1.02; font-weight:800; letter-spacing:-1.5px; max-width:13ch }
   h1 .word { display:inline-block }
   h1 em { font-style:normal; color:var(--gold) }
   .lead { color:var(--soft); max-width:52ch; font-size:18px }
-  .chips { display:flex; flex-wrap:wrap; gap:10px; max-width:1100px; margin:0 auto; padding:0 24px 24px }
-  .chip { border:1px solid var(--line); background:var(--muted); color:var(--text); padding:8px 16px;
-          border-radius:999px; font:600 14px Inter, sans-serif; cursor:pointer; transition:background .15s, border-color .15s }
-  .chip:hover { border-color:var(--blue) }
-  .chip.on { background:var(--blue); border-color:var(--blue) }
-  .chip:focus-visible, .buy:focus-visible, .top a:focus-visible { outline:3px solid var(--gold); outline-offset:2px }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; max-width:1100px; margin:0 auto; padding:0 24px 64px }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex;
-          flex-direction:column; gap:8px; transition:transform .14s ease-out, border-color .14s }
-  .card:hover { transform:translateY(-4px); border-color:rgba(59,130,246,.5) }
-  .thumb { background:#fff; border-radius:12px; aspect-ratio:1; display:grid; place-items:center; overflow:hidden }
-  .thumb img { max-width:85%; max-height:85%; object-fit:contain }
-  .cat { color:var(--green); font-size:13px; font-weight:600 }
-  h3 { font-size:15px; font-weight:600; line-height:1.35; flex:1;
-       display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
-  .price { font-size:20px; font-weight:800; color:var(--gold) } .price small { font-size:12px; font-weight:600; color:var(--soft); margin-left:6px }
-  .buy { margin-top:6px; text-align:center; background:var(--green); color:#04201a; font-weight:800; padding:10px;
-         border-radius:10px; text-decoration:none; transition:filter .12s }
-  .buy:hover { filter:brightness(1.1) }
-  .note { color:var(--soft); max-width:1100px; margin:0 auto; padding:0 24px 40px }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin-top:6px }
+  .stat { padding:12px 18px; border-radius:16px; min-width:120px }
+  .stat strong { display:block; font-size:22px; font-weight:800 }
+  .stat span { color:var(--soft); font-size:13px }
+  /* chips */
+  .chips { display:flex; flex-wrap:wrap; gap:10px; max-width:1140px; margin:0 auto; padding:8px 24px 26px }
+  .chip { color:var(--text); padding:9px 18px; border-radius:999px; font:600 14px Inter, sans-serif; cursor:pointer;
+          transition:background .15s, color .15s, border-color .15s }
+  .chip:hover { border-color:rgba(255,255,255,.3) }
+  .chip.on { background:#fff; color:#0b1020; border-color:#fff; box-shadow:0 8px 24px rgba(255,255,255,.18) }
+  .chip:focus-visible, .buy:focus-visible, .bar a:focus-visible { outline:3px solid var(--gold); outline-offset:2px }
+  /* cards */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; max-width:1140px; margin:0 auto; padding:0 24px 72px }
+  .card { position:relative; border-radius:22px; padding:14px; display:flex; flex-direction:column; gap:8px; overflow:hidden;
+          transform-style:preserve-3d; transition:transform .14s ease-out, border-color .14s, box-shadow .14s }
+  .card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .2s;
+          background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%), rgba(255,255,255,.16), transparent 60%) }
+  .card:hover { border-color:rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 26px 50px rgba(0,0,0,.45) }
+  .card:hover::before { opacity:1 }
+  .thumb { background:#fff; border-radius:16px; aspect-ratio:1; display:grid; place-items:center; overflow:hidden; position:relative }
+  .thumb img { max-width:84%; max-height:84%; object-fit:contain; transition:transform .3s ease-out }
+  .card:hover .thumb img { transform:scale(1.05) }
+  .cat { position:absolute; left:10px; top:10px; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:600;
+         color:#0b1020; background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
+  h3 { font-size:15px; font-weight:600; line-height:1.35; margin-top:4px; flex:1;
+       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+  .price { font-size:24px; font-weight:800; color:var(--gold); letter-spacing:-.3px }
+  .price small { display:block; font-size:12px; font-weight:500; color:var(--soft); letter-spacing:0 }
+  .buy { position:relative; overflow:hidden; margin-top:4px; text-align:center; color:#03231a; font-weight:800; padding:12px;
+         border-radius:14px; text-decoration:none; background:linear-gradient(180deg, #2ff0b4, var(--green) 45%, var(--green2));
+         box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 10px 22px rgba(16,211,154,.28); transition:filter .12s, transform .12s }
+  .buy::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; transform:skewX(-20deg);
+         background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transition:left .45s ease-out }
+  .buy:hover { filter:brightness(1.06) } .buy:hover::after { left:130% } .buy:active { transform:translateY(1px) }
+  .note { color:var(--soft); max-width:1140px; margin:0 auto; padding:0 24px 40px }
   .note a { color:var(--green) }
-  @media (max-width:600px) { .price { font-size:17px } .price small { display:block; margin:0 } .grid { grid-template-columns:1fr 1fr; gap:12px; padding:0 16px 48px } .card { padding:10px } h3 { font-size:13.5px } .buy { font-size:13px; padding:9px 6px } }
-  footer { color:var(--soft); font-size:13px; text-align:center; padding:24px; border-top:1px solid var(--line) }
+  footer { max-width:1140px; margin:0 auto 24px; padding:18px 22px; border-radius:18px; color:var(--soft); font-size:13px; text-align:center }
+  @media (max-width:600px) {
+    .bar { margin:10px 12px 0; top:10px } header { padding:44px 16px 22px } .chips { padding:6px 16px 20px }
+    .grid { grid-template-columns:1fr 1fr; gap:12px; padding:0 12px 48px } .card { padding:9px; border-radius:18px }
+    h3 { font-size:13.5px } .price { font-size:19px } .buy { font-size:13px; padding:10px 6px } .cat { font-size:10.5px; left:7px; top:7px }
+    .stat { min-width:0; flex:1; padding:10px 12px } .stat strong { font-size:17px } .stat span { font-size:12px; line-height:1.3; display:block } footer { margin:0 12px 16px }
+  }
+  @media (prefers-reduced-motion: reduce) { .buy::after, .card::before { display:none } }
 </style>
 </head>
 <body>
-  <nav class="top"><a href="./">&#8592; Finaixram home</a></nav>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav class="bar glass"><span class="brand"><b>F</b>Finaixram picks</span><a href="./">&#8592; Home</a></nav>
   <header>
-    <span class="badge"><i></i>Updated by Finaixram</span>
+    <span class="badge glass"><i></i>Picked and updated by Finaixram</span>
     <h1 id="hero">Everyday things <em>worth</em> your money</h1>
     <p class="lead">Small buys we would pick again: care, health, toys and home basics. Tap a card to buy or check today's price on Amazon.</p>
+    <div class="stats">
+      <div class="stat glass"><strong id="count">&nbsp;</strong><span>picks</span></div>
+      <div class="stat glass"><strong id="cats">&nbsp;</strong><span>categories</span></div>
+      <div class="stat glass"><strong>Amazon.in</strong><span>delivery and returns</span></div>
+    </div>
   </header>
   <nav class="chips" id="chips" aria-label="Filter by category"></nav>
   <main class="grid" id="grid" aria-live="polite"></main>
   <p class="note" id="note" hidden>The picks are taking a moment to load. Please refresh, or see them on <a href="https://www.amazon.in/" rel="noopener" target="_blank">Amazon</a>.</p>
-  <footer>As an Amazon Associate I earn from qualifying purchases. Prices and stock are shown on Amazon.</footer>
+  <footer class="glass">As an Amazon Associate I earn from qualifying purchases. Prices are from when each product was added and may change on Amazon.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
@@ -74,47 +122,61 @@
   const hasGsap = !!window.gsap
   if (hasGsap) gsap.registerPlugin(ScrollTrigger, Flip)
   const mm = hasGsap ? gsap.matchMedia() : null
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
   // Every value from products.json goes in as text or a checked URL, never as markup.
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
   const link = p => (/^[A-Z0-9]{10}$/.test(p.asin || '') ? `https://www.amazon.in/dp/${p.asin}?tag=${TAG}` : (/^https:\/\/(www\.)?amazon\.in\//.test(p.url || '') ? p.url : 'https://www.amazon.in/'))
 
   function card(p) {
-    const a = el('article', 'card'); a.dataset.cat = p.category || ''
+    const a = el('article', 'card glass'); a.dataset.cat = p.category || ''
     const t = el('div', 'thumb')
     if (/^https:\/\//.test(p.image || '')) { const i = el('img'); i.src = p.image; i.alt = ''; i.loading = 'lazy'; t.append(i) }
-    const b = el('a', 'buy', 'Buy on Amazon'); b.href = link(p); b.rel = 'sponsored noopener'; b.target = '_blank'
+    t.append(el('span', 'cat', LABEL[p.category] || p.category || ''))
     const price = el('p', 'price')
-    if (Number(p.price) > 0) { price.textContent = '\u20B9' + Number(p.price).toLocaleString('en-IN'); price.append(el('small', null, 'may change on Amazon')) }
-    a.append(t, el('p', 'cat', LABEL[p.category] || p.category || ''), el('h3', null, p.title || ''), price, b)
+    if (Number(p.price) > 0) { price.textContent = '₹' + Number(p.price).toLocaleString('en-IN'); price.append(el('small', null, 'may change on Amazon')) }
+    const b = el('a', 'buy', 'Buy on Amazon'); b.href = link(p); b.rel = 'sponsored noopener'; b.target = '_blank'
+    a.append(t, el('h3', null, p.title || ''), price, b)
+    if (fine) {  // glare follows the pointer, with a slight tilt
+      a.addEventListener('pointermove', e => {
+        const r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+        a.style.setProperty('--mx', x * 100 + '%'); a.style.setProperty('--my', y * 100 + '%')
+        a.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 5}deg) translateY(-4px)`
+      })
+      a.addEventListener('pointerleave', () => { a.style.transform = '' })
+    }
     return a
   }
 
   function show(products) {
     const cards = products.map(card); grid.replaceChildren(...cards)
     const cats = ['All', ...new Set(products.map(p => p.category).filter(Boolean))]
-    const chips = cats.map((c, i) => { const b = el('button', 'chip' + (i ? '' : ' on'), LABEL[c] || c); b.type = 'button'; b.dataset.cat = c; return b })
+    document.getElementById('count').textContent = products.length
+    document.getElementById('cats').textContent = cats.length - 1
+    const chips = cats.map((c, i) => { const b = el('button', 'chip glass' + (i ? '' : ' on'), LABEL[c] || c); b.type = 'button'; b.dataset.cat = c; return b })
     chipsEl.replaceChildren(...chips)
     chips.forEach(b => b.addEventListener('click', () => {
       const state = hasGsap ? Flip.getState(cards) : null
       cards.forEach(c => c.style.display = (b.dataset.cat === 'All' || c.dataset.cat === b.dataset.cat) ? '' : 'none')
       chips.forEach(x => x.classList.toggle('on', x === b))
-      if (state) Flip.from(state, { duration: 0.3, ease: 'power2.out', scale: true,
+      if (state) Flip.from(state, { duration: 0.32, ease: 'power2.out', scale: true,
         onEnter: e => gsap.fromTo(e, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.25 }),
         onLeave: e => gsap.to(e, { opacity: 0, duration: 0.18 }) })
     }))
     if (mm) mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.chip', { opacity: 0, y: 10, duration: 0.3, stagger: 0.04, ease: 'power3.out' })
-      ScrollTrigger.batch('.card', { start: 'top 92%', once: true,
-        onEnter: batch => gsap.from(batch, { opacity: 0, y: 24, duration: 0.3, ease: 'power3.out', stagger: 0.06 }) })
+      ScrollTrigger.batch('.card', { start: 'top 94%', once: true,
+        onEnter: batch => gsap.from(batch, { opacity: 0, y: 28, duration: 0.35, ease: 'power3.out', stagger: 0.06 }) })
     })
   }
 
   if (mm) mm.add('(prefers-reduced-motion: no-preference)', () => {
     const h = document.getElementById('hero')
     h.innerHTML = 'Everyday things <em>worth</em> your money'.split(/(<em>.*?<\/em>|\s+)/).filter(s => s.trim()).map(s => '<span class="word">' + s + '</span>').join(' ')
-    gsap.from('#hero .word', { y: 30, opacity: 0, duration: 0.5, ease: 'expo.out', stagger: 0.06 })
-    gsap.from('.lead, .badge', { opacity: 0, y: 12, duration: 0.4, delay: 0.3, ease: 'power3.out' })
+    gsap.from('#hero .word', { y: 34, opacity: 0, duration: 0.55, ease: 'expo.out', stagger: 0.06 })
+    gsap.from('.lead, .badge, .stat', { opacity: 0, y: 14, duration: 0.45, delay: 0.3, stagger: 0.05, ease: 'power3.out' })
+    // slow drifting light behind the glass (ambient: long, sine, never fast)
+    gsap.utils.toArray('.aurora i').forEach((o, i) => gsap.to(o, { x: (i % 2 ? -1 : 1) * 80, y: 60, duration: 14 + i * 3, ease: 'sine.inOut', yoyo: true, repeat: -1 }))
   })
 
   fetch(SRC, { cache: 'no-cache' }).then(r => r.json()).then(list => {
