@@ -192,8 +192,11 @@ font-size: 1.3rem; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,.35), inset
   </div>
   <div class="picks-section reveal" style="animation-delay:.2s">
   <div class="section-label">&#x1F6CD;&#xFE0F; My Amazon Picks</div>
-  <div class="filter-row" id="filterRow"></div>
-  <div class="product-grid" id="productGrid"></div>
+  <a class="link-card tilt" href="picks.html">
+  <div class="link-icon icon-premium">&#x1F6D2;</div>
+  <div class="link-text"><div class="link-title">Everyday things worth your money</div><div class="link-sub">Care, health, toys and home basics I would buy again</div></div>
+  <div class="link-arrow">&#x203A;</div><div class="hot-badge">NEW</div>
+  </a>
   </div>
   <div class="footer">Not SEBI registered. Educational only. Trade at your own risk.</div>
   </div>
@@ -209,37 +212,6 @@ el.style.setProperty('--mx', (x*100)+'%'); el.style.setProperty('--my', (y*100)+
 el.addEventListener('mouseleave', ()=>{ el.style.transform = 'perspective(700px)'; });
 }
 document.querySelectorAll('.link-card').forEach(attachTilt);
-(function(){
-const grid = document.getElementById('productGrid');
-const filterRow = document.getElementById('filterRow');
-fetch('https://raw.githubusercontent.com/Finaixram/Amazon-affiliate-products/main/products.json')
-.then(r=>r.json())
-.then(products=>{
-const cats = ['All', ...new Set(products.map(p=>p.category))];
-filterRow.innerHTML = cats.map((c,i)=>`<div class="filter-chip${i===0?' active':''}" data-cat="${c}">${c}</div>`).join('');
-  function render(cat){
-    const list = cat==='All' ? products : products.filter(p=>p.category===cat);
-grid.innerHTML = list.map(p=>`
-  <a class="product-card tilt" href="${p.url}" target="_blank">
-  <img src="${p.image}" alt="${p.title}" loading="lazy">
-  <div class="product-info">
-  <div class="product-title">${p.title}</div>
-  <div class="product-price">&#8377;${p.price}</div>
-</div>
-  </a>`).join('');
-  grid.querySelectorAll('.product-card').forEach(attachTilt);
-                                     }
-render('All');
-filterRow.querySelectorAll('.filter-chip').forEach(chip=>{
-  chip.addEventListener('click', ()=>{
-  filterRow.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
-  chip.classList.add('active');
-render(chip.dataset.cat);
-  });
-});
-})
-.catch(()=>{});
-})();
 </script>
   </body>
   </html>

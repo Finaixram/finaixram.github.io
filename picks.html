@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finaixram picks: everyday things worth buying</title>
+<meta name="description" content="Everyday Amazon picks from Finaixram: care, health, toys and home basics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Look from genjutsu's design search: trust blue + profit green on dark. Motion: GSAP + ScrollTrigger + Flip,
+     timings from the motion-design skill (cards 300 ms ease-out, 60 ms stagger, hover under 150 ms).
+     Products come live from Amazon-affiliate-products/products.json, so adding a product there still updates this page. */
+  :root { --bg:#0f172a; --muted:#101a34; --card:#15213f; --line:rgba(255,255,255,.08); --text:#f1f5f9;
+          --soft:#94a3b8; --blue:#3b82f6; --green:#10b981; --gold:#f4b740; }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--text); font:16px/1.5 Inter, system-ui, sans-serif }
+  .top { max-width:1100px; margin:auto; padding:18px 24px 0 }
+  .top a { color:var(--soft); text-decoration:none; font-size:14px; font-weight:600 }
+  .top a:hover { color:var(--text) }
+  header { padding:40px 24px 40px; max-width:1100px; margin:auto }
+  .badge { display:inline-flex; gap:8px; align-items:center; color:var(--green); font-weight:600; font-size:14px }
+  .badge i { width:8px; height:8px; border-radius:50%; background:var(--green) }
+  h1 { font-size:clamp(36px,6vw,64px); line-height:1.05; font-weight:800; margin:14px 0 16px; max-width:14ch }
+  h1 .word { display:inline-block }
+  h1 em { font-style:normal; color:var(--gold) }
+  .lead { color:var(--soft); max-width:52ch; font-size:18px }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; max-width:1100px; margin:0 auto; padding:0 24px 24px }
+  .chip { border:1px solid var(--line); background:var(--muted); color:var(--text); padding:8px 16px;
+          border-radius:999px; font:600 14px Inter, sans-serif; cursor:pointer; transition:background .15s, border-color .15s }
+  .chip:hover { border-color:var(--blue) }
+  .chip.on { background:var(--blue); border-color:var(--blue) }
+  .chip:focus-visible, .buy:focus-visible, .top a:focus-visible { outline:3px solid var(--gold); outline-offset:2px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; max-width:1100px; margin:0 auto; padding:0 24px 64px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex;
+          flex-direction:column; gap:8px; transition:transform .14s ease-out, border-color .14s }
+  .card:hover { transform:translateY(-4px); border-color:rgba(59,130,246,.5) }
+  .thumb { background:#fff; border-radius:12px; aspect-ratio:1; display:grid; place-items:center; overflow:hidden }
+  .thumb img { max-width:85%; max-height:85%; object-fit:contain }
+  .cat { color:var(--green); font-size:13px; font-weight:600 }
+  h3 { font-size:15px; font-weight:600; line-height:1.35; flex:1;
+       display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+  .buy { margin-top:6px; text-align:center; background:var(--green); color:#04201a; font-weight:800; padding:10px;
+         border-radius:10px; text-decoration:none; transition:filter .12s }
+  .buy:hover { filter:brightness(1.1) }
+  .note { color:var(--soft); max-width:1100px; margin:0 auto; padding:0 24px 40px }
+  .note a { color:var(--green) }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr 1fr; gap:12px; padding:0 16px 48px } .card { padding:10px } h3 { font-size:13.5px } .buy { font-size:13px; padding:9px 6px } }
+  footer { color:var(--soft); font-size:13px; text-align:center; padding:24px; border-top:1px solid var(--line) }
+</style>
+</head>
+<body>
+  <nav class="top"><a href="./">&#8592; Finaixram home</a></nav>
+  <header>
+    <span class="badge"><i></i>Updated by Finaixram</span>
+    <h1 id="hero">Everyday things <em>worth</em> your money</h1>
+    <p class="lead">Small buys we would pick again: care, health, toys and home basics. Tap a card to see today's price on Amazon.</p>
+  </header>
+  <nav class="chips" id="chips" aria-label="Filter by category"></nav>
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <p class="note" id="note" hidden>The picks are taking a moment to load. Please refresh, or see them on <a href="https://www.amazon.in/" rel="noopener" target="_blank">Amazon</a>.</p>
+  <footer>As an Amazon Associate I earn from qualifying purchases. Prices and stock are shown on Amazon.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js"></script>
+<script>
+{
+  const SRC = 'https://raw.githubusercontent.com/Finaixram/Amazon-affiliate-products/main/products.json'
+  const TAG = 'finaixram21-21'
+  const LABEL = { Beauty: 'Beauty & care', Household: 'Home' }
+  const grid = document.getElementById('grid'), chipsEl = document.getElementById('chips')
+  const hasGsap = !!window.gsap
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger, Flip)
+  const mm = hasGsap ? gsap.matchMedia() : null
+
+  // Every value from products.json goes in as text or a checked URL, never as markup.
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
+  const link = p => (/^[A-Z0-9]{10}$/.test(p.asin || '') ? `https://www.amazon.in/dp/${p.asin}?tag=${TAG}` : (/^https:\/\/(www\.)?amazon\.in\//.test(p.url || '') ? p.url : 'https://www.amazon.in/'))
+
+  function card(p) {
+    const a = el('article', 'card'); a.dataset.cat = p.category || ''
+    const t = el('div', 'thumb')
+    if (/^https:\/\//.test(p.image || '')) { const i = el('img'); i.src = p.image; i.alt = ''; i.loading = 'lazy'; t.append(i) }
+    const b = el('a', 'buy', 'See price on Amazon'); b.href = link(p); b.rel = 'sponsored noopener'; b.target = '_blank'
+    a.append(t, el('p', 'cat', LABEL[p.category] || p.category || ''), el('h3', null, p.title || ''), b)
+    return a
+  }
+
+  function show(products) {
+    const cards = products.map(card); grid.replaceChildren(...cards)
+    const cats = ['All', ...new Set(products.map(p => p.category).filter(Boolean))]
+    const chips = cats.map((c, i) => { const b = el('button', 'chip' + (i ? '' : ' on'), LABEL[c] || c); b.type = 'button'; b.dataset.cat = c; return b })
+    chipsEl.replaceChildren(...chips)
+    chips.forEach(b => b.addEventListener('click', () => {
+      const state = hasGsap ? Flip.getState(cards) : null
+      cards.forEach(c => c.style.display = (b.dataset.cat === 'All' || c.dataset.cat === b.dataset.cat) ? '' : 'none')
+      chips.forEach(x => x.classList.toggle('on', x === b))
+      if (state) Flip.from(state, { duration: 0.3, ease: 'power2.out', scale: true,
+        onEnter: e => gsap.fromTo(e, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.25 }),
+        onLeave: e => gsap.to(e, { opacity: 0, duration: 0.18 }) })
+    }))
+    if (mm) mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.chip', { opacity: 0, y: 10, duration: 0.3, stagger: 0.04, ease: 'power3.out' })
+      ScrollTrigger.batch('.card', { start: 'top 92%', once: true,
+        onEnter: batch => gsap.from(batch, { opacity: 0, y: 24, duration: 0.3, ease: 'power3.out', stagger: 0.06 }) })
+    })
+  }
+
+  if (mm) mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const h = document.getElementById('hero')
+    h.innerHTML = 'Everyday things <em>worth</em> your money'.split(/(<em>.*?<\/em>|\s+)/).filter(s => s.trim()).map(s => '<span class="word">' + s + '</span>').join(' ')
+    gsap.from('#hero .word', { y: 30, opacity: 0, duration: 0.5, ease: 'expo.out', stagger: 0.06 })
+    gsap.from('.lead, .badge', { opacity: 0, y: 12, duration: 0.4, delay: 0.3, ease: 'power3.out' })
+  })
+
+  fetch(SRC, { cache: 'no-cache' }).then(r => r.json()).then(list => {
+    if (!Array.isArray(list) || !list.length) throw new Error('empty')
+    show(list)
+  }).catch(() => { document.getElementById('note').hidden = false })
+}
+</script>
+</body>
+</html>
