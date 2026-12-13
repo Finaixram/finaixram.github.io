@@ -40,12 +40,13 @@
   .cat { color:var(--green); font-size:13px; font-weight:600 }
   h3 { font-size:15px; font-weight:600; line-height:1.35; flex:1;
        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+  .price { font-size:20px; font-weight:800; color:var(--gold) } .price small { font-size:12px; font-weight:600; color:var(--soft); margin-left:6px }
   .buy { margin-top:6px; text-align:center; background:var(--green); color:#04201a; font-weight:800; padding:10px;
          border-radius:10px; text-decoration:none; transition:filter .12s }
   .buy:hover { filter:brightness(1.1) }
   .note { color:var(--soft); max-width:1100px; margin:0 auto; padding:0 24px 40px }
   .note a { color:var(--green) }
-  @media (max-width:600px) { .grid { grid-template-columns:1fr 1fr; gap:12px; padding:0 16px 48px } .card { padding:10px } h3 { font-size:13.5px } .buy { font-size:13px; padding:9px 6px } }
+  @media (max-width:600px) { .price { font-size:17px } .price small { display:block; margin:0 } .grid { grid-template-columns:1fr 1fr; gap:12px; padding:0 16px 48px } .card { padding:10px } h3 { font-size:13.5px } .buy { font-size:13px; padding:9px 6px } }
   footer { color:var(--soft); font-size:13px; text-align:center; padding:24px; border-top:1px solid var(--line) }
 </style>
 </head>
@@ -54,7 +55,7 @@
   <header>
     <span class="badge"><i></i>Updated by Finaixram</span>
     <h1 id="hero">Everyday things <em>worth</em> your money</h1>
-    <p class="lead">Small buys we would pick again: care, health, toys and home basics. Tap a card to see today's price on Amazon.</p>
+    <p class="lead">Small buys we would pick again: care, health, toys and home basics. Tap a card to buy or check today's price on Amazon.</p>
   </header>
   <nav class="chips" id="chips" aria-label="Filter by category"></nav>
   <main class="grid" id="grid" aria-live="polite"></main>
@@ -82,8 +83,10 @@
     const a = el('article', 'card'); a.dataset.cat = p.category || ''
     const t = el('div', 'thumb')
     if (/^https:\/\//.test(p.image || '')) { const i = el('img'); i.src = p.image; i.alt = ''; i.loading = 'lazy'; t.append(i) }
-    const b = el('a', 'buy', 'See price on Amazon'); b.href = link(p); b.rel = 'sponsored noopener'; b.target = '_blank'
-    a.append(t, el('p', 'cat', LABEL[p.category] || p.category || ''), el('h3', null, p.title || ''), b)
+    const b = el('a', 'buy', 'Buy on Amazon'); b.href = link(p); b.rel = 'sponsored noopener'; b.target = '_blank'
+    const price = el('p', 'price')
+    if (Number(p.price) > 0) { price.textContent = '\u20B9' + Number(p.price).toLocaleString('en-IN'); price.append(el('small', null, 'may change on Amazon')) }
+    a.append(t, el('p', 'cat', LABEL[p.category] || p.category || ''), el('h3', null, p.title || ''), price, b)
     return a
   }
 
