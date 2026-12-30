@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://finaixram.github.io/sitemap.xml
