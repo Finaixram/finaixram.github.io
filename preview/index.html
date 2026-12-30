@@ -64,12 +64,13 @@
   .list a { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 16px; font-weight:600; font-size:15px; border-top:1px solid var(--line) } .list a:first-child { border:0 }
   .list small { display:block; color:var(--soft); font-weight:400; font-size:13.5px } .list i { color:var(--soft); font-style:normal }
   .follow { display:flex; flex-wrap:wrap; gap:10px } .follow a { padding:12px 16px; font-weight:600; font-size:14px; border-radius:999px }
+  .two { display:grid; gap:44px }
   footer { color:var(--soft); font-size:13.5px; text-align:center; margin-top:44px; display:grid; gap:6px }
   @media (min-width:760px) {
     .videos { grid-template-columns:2.44fr 1fr; align-items:start } .videos a:first-child { grid-column:1; grid-row:1 / 3 }
-    .picks { grid-template-columns:repeat(4,1fr) } .two { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start }
+    .picks { grid-template-columns:repeat(4,1fr) } .two { grid-template-columns:1fr 1fr; gap:24px; align-items:start }
   }
-  @media (max-width:420px) { .top nav a { padding:9px 11px; font-size:13px } .brand img { width:44px; height:44px } }
+  @media (max-width:420px) { .btn { padding:13px 17px } .top nav a { padding:9px 11px; font-size:13px } .brand img { width:44px; height:44px } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } }
 </style>
 </head>
@@ -83,7 +84,7 @@
     </div>
     <h1><em>Free AI tools,</em> money basics and 3D stories</h1>
     <p class="lead">Short videos and plain guides for busy people in India. No jargon. Made by Ram.</p>
-    <div class="cta"><a class="btn main" href="https://www.youtube.com/@finaixram">Watch on YouTube</a><a class="btn glass" href="#guides">Read the money guides</a></div>
+    <div class="cta"><a class="btn main" href="https://www.youtube.com/@finaixram">Watch on YouTube</a><a class="btn glass" href="#guides">Money guides</a></div>
   </header>
 
   <main>
