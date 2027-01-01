@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Agnix Man Run</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0a0d18"><meta name="description" content="Static stole the lights of Chai Street. Run, jump and throw fire to bring them back.">
+<style>
+@font-face{font-family:Russo;src:url(a/russo.woff2) format("woff2");font-display:block}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#070912;overflow:hidden;font-family:Russo,system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));display:flex;gap:14px;align-items:center;pointer-events:none;text-shadow:0 2px 6px #000a}
+.hearts{display:flex;gap:3px}.hearts svg{width:26px;height:30px;filter:drop-shadow(0 0 6px #ff7a18)}.hearts svg.off{filter:none;opacity:.28}
+.bar{flex:1;max-width:340px;margin:0 auto}.bar small{display:block;font-size:12px;letter-spacing:.04em;opacity:.95;margin-bottom:4px}.bar i{display:block;height:9px;border-radius:6px;background:#0009;box-shadow:inset 0 0 0 1px #fff4;overflow:hidden}.bar b{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ff7a18,#ffd36b);box-shadow:0 0 10px #ffb347}.bar.boss b{background:linear-gradient(90deg,#2a7bff,#bfe9ff);box-shadow:0 0 10px #57b6ff}
+.score{font-size:20px;min-width:52px;text-align:right}
+.ic{pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:#0007;color:#fff;display:grid;place-items:center;margin:-6px 0}.ic svg{width:22px;height:22px}
+.pad{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));width:min(23vw,104px);height:min(23vw,104px);border-radius:50%;border:2px solid #fff7;background:#0a0d1899;color:#fff;display:grid;place-items:center;pointer-events:none;transition:transform .06s,background .1s;font:12px Russo}
+.pad svg{width:46%;height:46%}.pad.on{transform:scale(.92);background:#ff7a18aa}#pj{left:calc(18px + env(safe-area-inset-left))}#pf{right:calc(18px + env(safe-area-inset-right))}.pad span{position:absolute;bottom:14%;letter-spacing:.04em}
+@media(min-aspect-ratio:1/1){.pad{width:min(20vh,96px);height:min(20vh,96px);opacity:.8}}
+.say{position:fixed;left:50%;top:21%;transform:translateX(-50%);font-size:clamp(18px,3.6vmin,30px);text-align:center;text-shadow:0 2px 10px #000,0 0 22px #000;opacity:0;transition:opacity .25s;pointer-events:none;width:92%}.say.on{opacity:1}
+.panel{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0508148c,#050814d9)}.panel.on{display:flex}
+#title{justify-content:flex-start;padding-top:max(9vh,calc(20px + env(safe-area-inset-top)));background:linear-gradient(#050814e6,#05081466 55%,#05081400 75%)}
+#win{justify-content:flex-start;padding-top:max(7vh,calc(18px + env(safe-area-inset-top)));gap:10px;background:linear-gradient(#050814d9,#050814a6 45%,#05081400 68%)}
+h1{font-weight:400;font-size:clamp(46px,12.5vmin,104px);line-height:.92;letter-spacing:.01em;background:linear-gradient(#fff3c9 8%,#ffc04a 38%,#ff6a13 68%,#a51d05);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a0a02) drop-shadow(0 0 22px #ff6a1388)}h2{font-weight:400;font-size:clamp(26px,6.4vmin,48px);line-height:1.05;color:#ffd98a;text-shadow:0 0 24px #ff7a1899}
+p{font-family:system-ui,sans-serif;font-size:clamp(15px,2.6vmin,19px);line-height:1.4;max-width:34em;text-shadow:0 1px 5px #000}
+.b{pointer-events:auto;font:20px Russo;color:#2a0b00;background:linear-gradient(#ffd36b,#ff8a1f);border:0;border-radius:14px;padding:14px 30px;min-height:52px;text-decoration:none;box-shadow:0 5px 0 #9c3a05,0 8px 26px #ff7a1855;cursor:pointer}.b.g{background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1.5px #fff8}.b:focus-visible,.ic:focus-visible{outline:3px solid #9fdcff;outline-offset:3px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.big{font-size:clamp(30px,8vmin,56px)}.cr{font:11px/1.45 system-ui,sans-serif;opacity:.72;max-width:56em}#bdg{width:56px;height:56px;border-radius:50%}
+</style></head><body>
+<canvas id="c" aria-label="Game picture"></canvas>
+<div class="hud" id="hud" hidden><div class="hearts" id="hearts"></div><div class="bar" id="bar"><small id="barn">Lights back</small><i><b id="barb"></b></i></div><div class="score" id="score">0</div>
+<button class="ic" id="bm" aria-label="Sound on or off"></button><button class="ic" id="bp" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+<div class="pad" id="pj" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg><span>JUMP</span></div>
+<div class="pad" id="pf" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 1c1 4-1.500 5.500-3 8-1-1-1.200-2-1.200-3C5.500 8.500 4 11.500 4 14.500 4 19.500 7.800 23 12 23s8-3.300 8-8.300c0-3-1.600-5.200-3-7-.2 1.700-.9 2.700-2 3.400C15.600 7.500 15.500 3.500 13 1z"/></svg><span>FIRE</span></div>
+<div class="say" id="say" role="status"></div>
+<div class="panel" id="title"><img id="bdg" src="a/badge.webp" alt="Finaixram"><h1>AGNIX MAN<br>RUN</h1><p>Static has stolen the lights of Chai Street.<br>Run, and bring them back.</p><button class="b" id="go" disabled>Loading</button></div>
+<div class="panel" id="lose"><h2>The street is still dark</h2><p id="losep"></p><div class="row"><button class="b" id="again">Try again</button></div></div>
+<div class="panel" id="pause"><h2>Paused</h2><p>Jump: Space or left side. Tap again in the air for a somersault.<br>Fire: F or right side.</p><button class="b" id="res">Carry on</button></div>
+<div class="panel" id="win"><h2>Chai Street is bright again</h2><div class="big" id="wins"></div><p id="winp"></p><div class="row"><a class="b" id="ep" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLdPzzygvfptI">Watch Episode 1</a><button class="b g" id="re">Play again</button></div>
+<p class="cr">A Finaixram game. The movement data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Static's body is built on MakeHuman (CC0). Font: Russo One (SIL Open Font License).</p></div>
+<script src="sound.js"></script><script src="game.js"></script></body></html>
