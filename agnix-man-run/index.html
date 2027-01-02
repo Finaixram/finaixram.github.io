@@ -17,6 +17,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 @media(max-width:420px){.hud{flex-wrap:wrap;gap:10px 14px}.score{margin-left:auto}.bar{order:9;flex:1 0 100%;max-width:none}.bar small{display:inline-block;margin:0 0 3px}}
 @media(min-aspect-ratio:1/1){.pad{width:min(20vh,96px);height:min(20vh,96px);opacity:.8}}
 .say{position:fixed;left:50%;top:21%;transform:translateX(-50%);font-size:clamp(18px,3.6vmin,30px);text-align:center;text-shadow:0 2px 10px #000,0 0 22px #000;opacity:0;transition:opacity .25s;pointer-events:none;width:92%}.say.on{opacity:1}
+@media(orientation:portrait){.say{top:78%}}@media(orientation:landscape){.say{top:max(9%,40px);font-size:clamp(16px,3.2vmin,26px)}}
 .panel{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0508148c,#050814d9)}.panel.on{display:flex}
 #title{justify-content:flex-start;padding-top:max(9vh,calc(20px + env(safe-area-inset-top)));background:linear-gradient(#050814e6,#05081466 55%,#05081400 75%)}
 #win{justify-content:flex-start;padding-top:max(7vh,calc(18px + env(safe-area-inset-top)));gap:10px;background:linear-gradient(#050814d9,#050814a6 45%,#05081400 68%)}
@@ -36,4 +37,4 @@ p{font-family:system-ui,sans-serif;font-size:clamp(15px,2.6vmin,19px);line-heigh
 <div class="panel" id="pause"><h2>Paused</h2><p>Jump: Space or left side. Tap again in the air for a somersault.<br>Fire: F or right side.</p><div class="row"><button class="b" id="res">Carry on</button><button class="b g" id="re2">Start again</button></div></div>
 <div class="panel" id="win"><h2>Chai Street is bright again</h2><div class="big" id="wins"></div><p id="winp"></p><div class="row"><a class="b" id="ep" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLdPzzygvfptI">Watch Episode 1</a><button class="b g" id="re">Play again</button></div>
 <p class="cr">A Finaixram game. The movement data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Static's body is built on MakeHuman (CC0). Font: Russo One (SIL Open Font License).</p></div>
-<script src="sound.js?v=2"></script><script src="game.js?v=2"></script></body></html>
+<script src="sound.js?v=3"></script><script src="game.js?v=3"></script></body></html>

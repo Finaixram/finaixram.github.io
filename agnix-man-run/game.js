@@ -9,17 +9,20 @@ const HU=1.62, SU=1.22, CYC=1.18*HU, GR=21, V0=8.0, LANE=.80;      // his height
 let VG,SK, A, IM={}, W=0, H=0, S=60, kerb=0, port=false, heroX=.24;
 const img=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(i));i.onerror=no;i.src=u});
 async function load(){
-  A=await (await fetch('a/atlas.json?v=2')).json(); const L=[];
+  A=await (await fetch('a/atlas.json?v=3')).json(); const L=[];
   for(const w of['hero','static','props'])for(let i=0;i<A[w].pages;i++)L.push([w+i]);
   for(const k in A.fx)L.push([k]);
   for(const m of['dark','lit'])for(let i=0;i<A.street[m].n;i++)L.push([m+i]);
-  let n=0; await Promise.all(L.map(async([k])=>{IM[k]=await img('a/'+k+'.webp?v=2');n++;$('go').textContent='Loading '+Math.round(100*n/L.length)+'%'}));
+  if(port)for(const q of A.walls)for(const m of['dark','lit'])L.push(['w_'+q.n+'_'+m]);
+  let n=0; await Promise.all(L.map(async([k])=>{IM[k]=await img('a/'+k+'.webp?v=3');n++;$('go').textContent='Loading '+Math.round(100*n/L.length)+'%'}));
   LS=A.street.len/14; $('go').textContent='Play'; $('go').disabled=false;
 }
-let DQ=(navigator.deviceMemory||8)<=4?1.5:2; function size(){const d=Math.min(devicePixelRatio||1,DQ), w=innerWidth,h=innerHeight; W=cv.width=Math.round(w*d);H=cv.height=Math.round(h*d); const was=port;port=h>w;if(was!==port)pause(true); S=port?Math.max(W/6.9,H/15.4):Math.max(H/7.1,W/17); kerb=port?H*.695:H-1.28*S; heroX=port?.18:.24; VG=SK=null; g.imageSmoothingQuality='high'}
+let DQ=(navigator.deviceMemory||8)<=4?1.5:2; function size(){const d=Math.min(devicePixelRatio||1,DQ), w=innerWidth,h=innerHeight; W=cv.width=Math.round(w*d);H=cv.height=Math.round(h*d); const was=port;port=h>w;if(was!==port){pause(true);walls()} S=port?Math.max(W/6.9,H/15.4):Math.max(H/7.1,W/17); kerb=port?H*.695:H-1.28*S; heroX=port?.18:.24; VG=SK=null; g.imageSmoothingQuality='high'}
+// the painted walls have a layout of their own for an upright phone; it loads when the phone is upright
+function walls(){if(port&&A&&A.walls&&mode!=='load')for(const q of A.walls)for(const m of['dark','lit']){const k='w_'+q.n+'_'+m;if(!IM[k])img('a/'+k+'.webp?v=3').then(i=>IM[k]=i).catch(()=>{})}}
 // ---------- level: x in metres
 const LV=[['say',4,'jump'],['bar',13],['orbs',12.2,1],['bar',22],['orbs',21.2,1],['say',24,'fire'],['cr',33],['cr',42],['say',44.5,'spark'],['ob',55],['pud',63],['orbs',62.2,1],
- ['bar',71],['cr',78.5],['ob',86],['say',88.6,'double'],['pud2',98.6],['orbs',97.2,2],['pud',108],['ob',113.5],['bar',120],['cr',126.5],['pud2',135],['orbs',133.6,2],['ob',143.5],['bar',149.5],['ob',155.5],['cr',162]], END=171, CP=[0,88,END];
+ ['bar',71],['cr',78.5],['ob',86],['say',88.2,'double'],['pud2',98.6],['orbs',97.2,2],['pud',108],['ob',113.5],['bar',120],['cr',126.5],['pud2',135],['orbs',133.6,2],['ob',143.5],['bar',149.5],['ob',155.5],['cr',162]], END=171, CP=[0,88,END];
 const SAY={jump:['Tap the left side to jump','Press Space to jump'],fire:['Tap the right side to throw fire','Press F to throw fire'],spark:['Burn the lightning before it reaches you','Burn the lightning before it reaches you'],double:['Jump, then tap again in the air','Jump, then press Space again in the air']};
 let touch=matchMedia('(pointer:coarse)').matches;
 // ---------- state
@@ -93,7 +96,7 @@ function shoot(){h.shot=true;const a=anc('handR');fb.push({x:a[0]+.06,z:a[1],vx:
 const box=o=>o.k==='bar'?[.45,.52]:o.k==='cr'?[.62,1.25]:o.k==='ob'?[.30,0]:o.k==='pud'?[1.0,.12]:[1.95,.12];
 function things(dt){
   for(const o of ob){ if(o.dead)continue; const d=o.x-h.x;
-    if(o.k==='say'){if(d<0){o.dead=1;say(SAY[o.n][touch?0:1],3.2)}continue}
+    if(o.k==='say'){if(d<0){o.dead=1;say(SAY[o.n][touch?0:1],o.n==='double'?2:2.6)}continue}
     if(o.k==='ob'&&d<11)o.x-=(port?.6:1.5)*dt;
     if(d>4||d<-3)continue; const[w,t]=box(o);
     if(o.k==='ob'){const z=1.05+.12*Math.sin(T*3+o.s);o.z=z;if(Math.abs(d)<.52&&h.z<z+.25&&h.z+1.5>z-.2){hurt();pop(o,1)}}
@@ -147,6 +150,7 @@ function step(dt){
   shake*=Math.exp(-dt*7);flash=Math.max(0,flash-dt*1.6);
   cam=h.x-heroX*W/S+(st&&st.s==='fall'?1:0)*0;
   if(sweep>0)sweep+=dt;front=Math.max(front,h.x+W/S*.34+(sweep>0?sweep*sweep*16:0));
+  {const L=A.street.len,b=Math.floor((h.x+2.6)/L)*L;for(const q of A.walls)if(h.x>b+q.x0-2.6&&h.x<b+q.x1&&front<b+q.x1+1.6)front=Math.min(b+q.x1+1.6,front+15*dt)} // a painted wall lights up whole as he reaches it
   const L=Math.floor(front/LS);if(L>lastLamp){if(!sweep||L-lastLamp<9){lastLamp=L;if(mode!=='title')snd('lamp');fx('glow',L*LS,3.4,5,1,{life:.8})}}
   for(const p of P){p.a+=dt;p.vz-=p.g*dt;p.x+=p.vx*dt;p.z+=p.vz*dt;if(p.vr)p.rot+=p.vr*dt;if(p.z<.02&&(p.k==='sp'||p.b)){p.z=.02;p.vz=Math.abs(p.vz)*.35;p.vx*=.6;if(p.vr)p.vr*=.5}}
   P=P.filter(p=>p.a<p.l);for(const f of FL){f.t+=dt;f.x+=f.vx*dt}FL=FL.filter(f=>f.life?f.t<f.life:f.t*f.f<A.fx[f.k].n);
@@ -170,6 +174,7 @@ function flat(x,r,c,a){g.globalAlpha=clamp(a,0,1);const R=r*S;g.drawImage(glowS(
 function strip(m,x0,x1,a){ // street from world x0 to x1
   const q=A.street[m],k=S/q.ppm,L=A.street.len,y=kerb-A.street.top*S,hh=q.h*k;g.globalAlpha=a;
   for(let b=Math.floor(x0/L)*L;b<x1;b+=L)for(let i=0;i<q.n;i++){const w=Math.min(q.tw,q.w-i*q.tw),a0=b+i*q.tw/q.ppm,a1=a0+w/q.ppm;if(a1<x0||a0>x1)continue;const u=Math.max(a0,x0),v=Math.min(a1,x1),sx=(u-a0)*q.ppm,sw=(v-u)*q.ppm;const px=Math.round(X(u)),pe=Math.round(X(v));if(pe>px)g.drawImage(IM[m+i],sx,0,Math.max(sw,.5),q.h,px,y,pe-px,hh)}
+  if(port)for(let b=Math.floor(x0/L)*L;b<x1;b+=L)for(const w of A.walls){const I=IM['w_'+w.n+'_'+m],u=Math.max(b+w.x0,x0),v=Math.min(b+w.x1,x1);if(!I||v<=u)continue;const f=I.width/(w.x1-w.x0),px=Math.round(X(u)),pe=Math.round(X(v));if(pe>px)g.drawImage(I,(u-b-w.x0)*f,0,(v-u)*f,I.height,px,y+w.y0*S,pe-px,(w.y1-w.y0)*S)}
   g.globalAlpha=1}
 function street(){
   const x0=cam,x1=cam+W/S,y=kerb-A.street.top*S;
